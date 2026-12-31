@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECEBFA" />
+      <stop offset="55%" stop-color="#F5F8F4" />
+      <stop offset="100%" stop-color="#A9EBD7" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="strokeGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8585F5" />
+      <stop offset="100%" stop-color="#29283C" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+  <path d="M18 4H44C53.941 4 60 10.059 60 20V38C60 50.15 50.15 60 38 60H20C10.059 60 4 53.941 4 44V18C4 10.268 10.268 4 18 4Z" fill="url(#bg)" stroke="url(#strokeGrad)" stroke-width="2.5"/>
+  <circle cx="49" cy="15" r="4" fill="#FFB7A7"/>
+  <text x="32" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.8" fill="#29283C">JP</text>
+</svg>
+

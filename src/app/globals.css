@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #f5f8f4;
+  --bg-secondary: #ecebfa;
+  --accent-periwinkle: #8585f5;
+  --accent-mint: #a9ebd7;
+  --accent-coral: #ffb7a7;
+  --text-primary: #29283c;
+  --text-secondary: #777b91;
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(133, 133, 245, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.8);
+  --shadow-soft: 0 20px 50px -24px rgba(41, 40, 60, 0.14);
+  --shadow-glow: 0 12px 34px -14px rgba(133, 133, 245, 0.34);
+  --grid-line: rgba(133, 133, 245, 0.08);
+}
+
+.dark {
+  --bg-primary: #151421;
+  --bg-secondary: #1e1d30;
+  --accent-periwinkle: #9898ff;
+  --accent-mint: #7de2c6;
+  --accent-coral: #ffb7a7;
+  --text-primary: #f5f8f4;
+  --text-secondary: #a8acc4;
+  --glass-bg: rgba(30, 29, 48, 0.62);
+  --glass-bg-strong: rgba(34, 33, 56, 0.84);
+  --glass-border: rgba(152, 152, 255, 0.22);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --shadow-soft: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 14px 36px -14px rgba(152, 152, 255, 0.32);
+  --grid-line: rgba(152, 152, 255, 0.08);
+}
+
+@theme inline {
+  --color-ivory: var(--bg-primary);
+  --color-lavender: var(--bg-secondary);
+  --color-periwinkle: var(--accent-periwinkle);
+  --color-mint: var(--accent-mint);
+  --color-coral: var(--accent-coral);
+  --color-plum: var(--text-primary);
+  --color-slate: var(--text-secondary);
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(133, 133, 245, 0.28);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(133, 133, 245, 0.52);
+}
+
+/* Glassmorphism surfaces */
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow-soft);
+}
+
+.glass-surface-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow-soft);
+}
+
+.glass-pill {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--accent-periwinkle);
+  outline-offset: 3px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
